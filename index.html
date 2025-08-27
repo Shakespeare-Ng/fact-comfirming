@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>查个究竟 · 事实核查</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231d4ed8'/%3E%3Cpath d='M68 68 84 84' stroke='%23fff' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='46' r='26' fill='none' stroke='%23fff' stroke-width='8'/%3E%3C/svg%3E"/>
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>查个究竟</h1>
+      <span class="tag">事实/观点核查</span>
+    </header>
+
+    <main id="views">
+      <!-- 观点档案馆 -->
+      <section id="view-archive" class="view active" aria-labelledby="tab-archive">
+        <div class="search-bar">
+          <input id="searchInput" type="search" placeholder="搜索观点、链接或粘贴截图文字…" aria-label="搜索观点">
+          <button id="searchBtn" class="btn primary">搜索</button>
+        </div>
+
+        <div id="aiResult" class="card" hidden></div>
+
+        <div class="chips" id="hotChips" aria-label="热门分类">
+          <!-- 动态填充分类标签 -->
+        </div>
+
+        <h2 class="section-title">热门观点榜</h2>
+        <div id="claimList" class="card-list" aria-live="polite">
+          <!-- 动态渲染观点卡片 -->
+        </div>
+      </section>
+
+      <!-- 查个究竟（提交核查） -->
+      <section id="view-check" class="view" aria-labelledby="tab-check">
+        <form id="submitForm" class="form">
+          <label class="form-label" for="payload">要核查的内容</label>
+          <textarea id="payload" class="input" rows="5" placeholder="粘贴文本、链接，或输入视频标题…" required></textarea>
+
+          <label class="form-label" for="category">分类</label>
+          <select id="category" class="input">
+            <option value="健康">健康</option>
+            <option value="科技">科技</option>
+            <option value="社会" selected>社会</option>
+            <option value="娱乐">娱乐</option>
+            <option value="教育">教育</option>
+            <option value="经济">经济</option>
+            <option value="公共政策">公共政策</option>
+            <option value="其他">其他</option>
+          </select>
+
+          <div class="form-row">
+            <label><input type="checkbox" id="anonymous"> 匿名提交</label>
+            <label><input type="checkbox" id="follow"> 关注进展</label>
+            <label><input type="checkbox" id="public"> 允许公开收录</label>
+          </div>
+
+          <button type="submit" class="btn primary full">提交核查</button>
+        </form>
+
+        <div id="submitFeedback" class="feedback" hidden></div>
+      </section>
+
+      <!-- 我的订阅 -->
+      <section id="view-subscriptions" class="view" aria-labelledby="tab-subscriptions">
+        <div class="subs-header">
+          <h2>我的订阅</h2>
+          <div class="subs-actions">
+            <button id="digestNow" class="btn ghost">生成今日摘要</button>
+          </div>
+        </div>
+        <div id="subsList" class="card-list empty-tip">
+          <p>还没有订阅内容。去“观点档案馆”关注你感兴趣的观点吧。</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" role="tablist" aria-label="主导航">
+      <button id="tab-archive" class="tab active" role="tab" aria-controls="view-archive" aria-selected="true">观点档案馆</button>
+      <button id="tab-check" class="tab" role="tab" aria-controls="view-check" aria-selected="false">查个究竟</button>
+      <button id="tab-subscriptions" class="tab" role="tab" aria-controls="view-subscriptions" aria-selected="false">我的订阅</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
